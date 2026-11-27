@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="ApexArbitri — Unified Split-Pane Authentication Gateway. Sign in or register your role-aware persona.">
+  <meta name="author" content="Suraj Kumar Thakur">
+  <title>ApexArbitri | Secure Workspace Gateway</title>
+
+  <!-- Google Typography: Outfit (Sans) + JetBrains Mono (Code & Figures) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 Grid Utilities & Tabler Vector Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- Strict Light Bento Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Topbar Header -->
+  <header class="topbar-nav">
+    <div class="container-xl d-flex align-items-center justify-content-between">
+      <a class="brand-badge" href="index.html" aria-label="ApexArbitri Home">
+        <div class="brand-icon">
+          <i class="ti ti-triangle-inverted"></i>
+        </div>
+        <span>Apex<strong>Arbitri</strong></span>
+      </a>
+
+      <a href="index.html"
+        class="btn btn-sm btn-link text-decoration-none text-muted fw-semibold d-inline-flex align-items-center gap-1">
+        <i class="ti ti-arrow-left"></i> Back to Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Split Auth Screen Container -->
+  <main class="split-auth-wrapper">
+
+    <!-- LEFT SHOWCASE PANE: Payment Protection & Escrow Protocol -->
+    <section class="auth-showcase-pane">
+      <div>
+
+        <h1 class="auth-showcase-title">
+          Guaranteed milestone custody for modern work.
+        </h1>
+        <p class="auth-showcase-copy">
+          ApexArbitri replaces opaque freelance intermediaries with a deterministic client-side protocol where every
+          project state, funded deposit, and fee calculation is transparent.
+        </p>
+
+        <!-- Feature Pillars List -->
+        <div class="showcase-features-list">
+          <div class="showcase-feature-item">
+            <i class="ti ti-lock-access"></i>
+            <div>
+              <strong class="d-block text-white">100% Pre-Funded Escrow Safeholds</strong>
+              <small class="text-white-50">Milestone funds are deposited securely before freelancers begin
+                execution.</small>
+            </div>
+          </div>
+
+          <div class="showcase-feature-item">
+            <i class="ti ti-percentage"></i>
+            <div>
+              <strong class="d-block text-white">Dynamic 10% Fee Breakdown</strong>
+              <small class="text-white-50">Net take-home pay is computed instantly with zero hidden currency
+                spreads.</small>
+            </div>
+          </div>
+
+          <div class="showcase-feature-item">
+            <i class="ti ti-file-analytics"></i>
+            <div>
+              <strong class="d-block text-white">Verifiable Cryptographic Audit Ledger</strong>
+              <small class="text-white-50">Chronological activity logs are stored immutably inside client
+                storage.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </section>
+
+    <!-- RIGHT FORM PANE: Sign In, Sign Up, Forgot Password -->
+    <section class="auth-form-pane">
+      <div class="auth-card-shell">
+
+        <!-- Header Text -->
+        <div class="mb-3">
+          <h2 class="h4 mb-1" id="auth-title">Welcome Back</h2>
+          <p class="text-muted small mb-0" id="auth-subtitle">Enter your authorized credentials to enter your role
+            workspace.</p>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="auth-switcher-nav" id="auth-nav-tabs">
+          <button class="auth-switcher-btn active" id="tab-signin-btn" type="button"
+            onclick="LoginController.switchView('signin')">
+            <i class="ti ti-login"></i> Sign In
+          </button>
+          <button class="auth-switcher-btn" id="tab-signup-btn" type="button"
+            onclick="LoginController.switchView('signup')">
+            <i class="ti ti-user-plus"></i> Sign Up
+          </button>
+        </div>
+
+        <!-- Alert Banner -->
+        <div id="auth-error-alert" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+
+        <!-- ==================== 1. SIGN IN VIEW ==================== -->
+        <div id="view-signin">
+          <form id="signin-form" novalidate>
+            <div class="mb-3">
+              <label for="signin-email" class="form-label small fw-bold">Email / User ID</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-at text-muted"></i></span>
+                <input type="email" class="form-control" id="signin-email" placeholder="name@company.com" required
+                  autocomplete="username">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="signin-password" class="form-label small fw-bold mb-0">Security Password</label>
+                <a href="javascript:void(0)" class="small text-decoration-none"
+                  onclick="LoginController.switchView('forgot')">Forgot Password?</a>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-key text-muted"></i></span>
+                <input type="password" class="form-control" id="signin-password" placeholder="••••••••" required
+                  autocomplete="current-password">
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember-me-checkbox" checked>
+                <label class="form-check-label small text-muted" for="remember-me-checkbox">
+                  Remember Session
+                </label>
+              </div>
+
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-royal py-2">
+                Authenticate Access <i class="ti ti-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Preset Demo Accounts Drawer -->
+          <div class="demo-keys-box">
+            <span class="small text-muted fw-bold mb-2 d-block text-uppercase tracking-wider">
+              <i class="ti ti-key"></i> Quick Demo Access Profiles:
+            </span>
+            <div class="demo-key-chip" onclick="LoginController.fillDemo('client@veritas.com', 'admin123')">
+              <div>
+                <strong><i class="ti ti-building-bank text-primary"></i> Client:</strong>
+                <code>client@veritas.com</code>
+              </div>
+              <span class="badge bg-light text-dark border">admin123</span>
+            </div>
+            <div class="demo-key-chip" onclick="LoginController.fillDemo('devin@apex.com', 'dev123')">
+              <div>
+                <strong><i class="ti ti-code text-success"></i> Freelancer:</strong> <code>devin@apex.com</code>
+              </div>
+              <span class="badge bg-light text-dark border">dev123</span>
+            </div>
+            <div class="demo-key-chip" onclick="LoginController.fillDemo('admin@apex.com', 'super123')">
+              <div>
+                <strong><i class="ti ti-scale text-danger"></i> Arbitrator:</strong> <code>admin@apex.com</code>
+              </div>
+              <span class="badge bg-light text-dark border">super123</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 2. SIGN UP VIEW ==================== -->
+        <div id="view-signup" class="d-none">
+          <form id="signup-form" novalidate>
+            <div class="mb-3">
+              <label for="signup-role" class="form-label small fw-bold">Select Workspace Role</label>
+              <select class="form-select" id="signup-role" required>
+                <option value="client">Client (Commission jobs &amp; fund escrows)</option>
+                <option value="freelancer" selected>Freelancer (Submit bids &amp; execute milestones)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="signup-name" class="form-label small fw-bold">Full Legal Persona / Company</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-user text-muted"></i></span>
+                <input type="text" class="form-control" id="signup-name" placeholder="e.g. Alex Morgan" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="signup-email" class="form-label small fw-bold">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-mail text-muted"></i></span>
+                <input type="email" class="form-control" id="signup-email" placeholder="alex@company.com" required>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="signup-password" class="form-label small fw-bold">Create Security Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-lock text-muted"></i></span>
+                <input type="password" class="form-control" id="signup-password" placeholder="Minimum 6 characters"
+                  minlength="6" required>
+              </div>
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-royal py-2">
+                Register Authorized Profile <i class="ti ti-check"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ==================== 3. FORGOT PASSWORD VIEW ==================== -->
+        <div id="view-forgot" class="d-none">
+          <p class="small text-muted mb-3">
+            Enter your registered email address to simulate a direct password override in client-side memory.
+          </p>
+          <form id="forgot-form" novalidate>
+            <div class="mb-3">
+              <label for="forgot-email" class="form-label small fw-bold">Registered Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-mail text-muted"></i></span>
+                <input type="email" class="form-control" id="forgot-email" placeholder="name@company.com" required>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="forgot-new-pass" class="form-label small fw-bold">New Security Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="ti ti-lock-access text-muted"></i></span>
+                <input type="password" class="form-control" id="forgot-new-pass" placeholder="Enter new password code"
+                  minlength="4" required>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-royal py-2">
+                Override &amp; Update Password <i class="ti ti-rotate"></i>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary py-2"
+                onclick="LoginController.switchView('signin')">
+                Cancel &amp; Return to Sign In
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

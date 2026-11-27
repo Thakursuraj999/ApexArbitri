@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="ApexArbitri — Secured Role-Based Workspaces Hub. Commission requisitions, submit bids, and track audit ledgers.">
+  <meta name="author" content="Suraj Kumar Thakur">
+  <title>ApexArbitri | Secured Role Workspace</title>
+
+  <!-- Google Typography: Outfit (Sans) + JetBrains Mono (Code & Figures) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 Grid Utilities & Tabler Vector Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- Strict Light Bento Design System & Module Themes -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/escrow.css">
+  <link rel="stylesheet" href="css/dispute.css">
+</head>
+
+<body>
+
+  <div id="dashboard-app-container">
+
+    <!-- =========================================================================
+         STICKY TOPBAR NAVIGATION & SESSION BADGE
+         ========================================================================= -->
+    <header class="topbar-nav">
+      <div class="container-xl d-flex align-items-center justify-content-between gap-3">
+        <!-- Logo -->
+        <a class="brand-badge" href="dashboard.html" aria-label="ApexArbitri Workspace">
+          <div class="brand-icon">
+            <i class="ti ti-triangle-inverted"></i>
+          </div>
+          <span>Apex<strong>Arbitri</strong></span>
+        </a>
+
+        <!-- Middle Role & Profile Chip -->
+        <div class="d-flex align-items-center gap-2 gap-md-3">
+          <div class="session-badge-pill">
+            <div class="avatar-circle" id="header-user-initials">DEV</div>
+            <div class="d-flex flex-column text-start d-none d-sm-flex">
+              <strong class="small lh-1 text-dark" id="header-user-name">Devin Vance</strong>
+              <small class="text-muted" style="font-size: 0.72rem;">Session Verified</small>
+            </div>
+            <span class="role-badge-pill role-badge-freelancer" id="header-role-pill">FREELANCER</span>
+          </div>
+
+          <!-- Sign Out Action -->
+          <button class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
+            onclick="ApexSession.clear(); window.location.replace('index.html');">
+            <i class="ti ti-logout"></i> <span class="d-none d-sm-inline">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================================
+         MAIN WORKSPACE CONTAINER
+         ========================================================================= -->
+    <main class="dashboard-shell">
+      <div class="container-xl">
+
+        <!-- Module Tabs Bar -->
+        <nav class="dashboard-tabs-bar" aria-label="Workspace Modules">
+          <button class="dashboard-tab-btn active" id="tab-btn-marketplace" type="button">
+            <i class="ti ti-briefcase"></i> Requisitions Marketplace
+          </button>
+          <button class="dashboard-tab-btn" id="tab-btn-escrow" type="button">
+            <i class="ti ti-lock"></i> Milestone Escrow
+          </button>
+          <button class="dashboard-tab-btn" id="tab-btn-dispute" type="button">
+            <i class="ti ti-scale"></i> Dispute Board
+          </button>
+          <button class="dashboard-tab-btn" id="tab-btn-audit" type="button">
+            <i class="ti ti-file-analytics"></i> Audit Ledger
+          </button>
+        </nav>
+
+        <!-- =====================================================================
+             PANEL 1: MARKETPLACE TAB (ROLE-BASED VIEWS)
+             ===================================================================== -->
+        <section id="panel-marketplace">
+
+          <!-- ========== 1. CLIENT WORKSPACE VIEW ========== -->
+          <div class="client-only-block">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+              <div>
+                <h1 class="h3 mb-1">Client Requisitions &amp; Escrow Safehold</h1>
+                <p class="text-muted small mb-0">Commission project requisitions, review submitted developer bids, and
+                  award escrow contracts.</p>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <!-- Left: Post a Requisition Form -->
+              <div class="col-12 col-xl-5">
+                <article class="bento-card">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                      <span class="text-uppercase tracking-wider text-muted fw-bold"
+                        style="font-size: 0.75rem;">Commissioning Console</span>
+                      <h2 class="h5 mb-0">Post a New Requisition</h2>
+                    </div>
+                    <div class="brand-icon" style="width: 32px; height: 32px; font-size: 1rem;">
+                      <i class="ti ti-plus"></i>
+                    </div>
+                  </div>
+
+                  <p class="text-muted small mb-3">
+                    Define deliverables and commit your guaranteed escrow safehold budget to receive proposals.
+                  </p>
+
+                  <form id="client-post-requisition-form">
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold" for="post-req-title">Requisition Title</label>
+                      <input type="text" class="form-control" id="post-req-title"
+                        placeholder="e.g. Cross-Platform Mobile Payment App" required>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label small fw-bold" for="post-req-category">Industry Sector</label>
+                        <select class="form-select form-select-sm" id="post-req-category" required>
+                          <option value="Dev & IT">Dev &amp; IT</option>
+                          <option value="AI Services">AI Services</option>
+                          <option value="Design & Creative">Design &amp; Creative</option>
+                          <option value="Cybersecurity">Cybersecurity</option>
+                        </select>
+                      </div>
+
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label small fw-bold" for="post-req-budget">Escrow Budget (₹ INR)</label>
+                        <div class="input-group input-group-sm">
+                          <span class="input-group-text mono">₹</span>
+                          <input type="number" class="form-control mono" id="post-req-budget" placeholder="42000"
+                            min="100" required>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label small fw-bold" for="post-req-days">Timeline (Days)</label>
+                        <input type="number" class="form-control form-control-sm" id="post-req-days" placeholder="21"
+                          min="1" required>
+                      </div>
+
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label small fw-bold" for="post-req-skills">Required Skills</label>
+                        <input type="text" class="form-control form-control-sm" id="post-req-skills"
+                          placeholder="Flutter, Stripe API" required>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold" for="post-req-scope">Scope &amp; Acceptance
+                        Criteria</label>
+                      <textarea class="form-control small" id="post-req-scope" rows="3"
+                        placeholder="Detail milestone deliverables, technical dependencies, and test criteria..."
+                        required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-royal w-100 py-2">
+                      <i class="ti ti-upload"></i> Publish Requisition to Escrow
+                    </button>
+                  </form>
+                </article>
+              </div>
+
+              <!-- Right: Active Requisitions & Submitted Bids List -->
+              <div class="col-12 col-xl-7">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h2 class="h5 mb-0">My Commissioned Requisitions &amp; Developer Bids</h2>
+                </div>
+
+                <div id="client-requisitions-feed" class="d-flex flex-column gap-3">
+                  <!-- Injected via JavaScript -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ========== 2. FREELANCER WORKSPACE VIEW ========== -->
+          <div class="freelancer-only-block">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+              <div>
+                <h1 class="h3 mb-1">Open Contracts Marketplace</h1>
+                <p class="text-muted small mb-0">Browse client requisitions backed by pre-funded escrow safeholds and
+                  submit dynamic proposals.</p>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <!-- Left: Open Requisitions Feed -->
+              <div class="col-12 col-xl-7">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h2 class="h5 mb-0">Available Opportunities Feed</h2>
+                  <span class="small text-muted mono">Verified Escrow Deposits</span>
+                </div>
+
+                <div id="freelancer-requisitions-feed" class="d-flex flex-column gap-3">
+                  <!-- Injected via JavaScript -->
+                </div>
+              </div>
+
+              <!-- Right: Sticky Proposal Bid Slip -->
+              <div class="col-12 col-xl-5">
+                <article class="bento-card bid-slip-card" id="sticky-bid-slip-card">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                      <span class="text-uppercase tracking-wider text-muted fw-bold"
+                        style="font-size: 0.75rem;">Proposal Slip</span>
+                      <h2 class="h5 mb-0">Submit Your Offer</h2>
+                    </div>
+                    <div class="brand-icon" style="width: 32px; height: 32px; font-size: 1rem;">
+                      <i class="ti ti-file-pencil"></i>
+                    </div>
+                  </div>
+
+                  <!-- Target Requisition Preview Box -->
+                  <div class="p-3 bg-light rounded border mb-3">
+                    <span class="badge bg-light text-dark border mb-1 small">Target Project:</span>
+                    <strong class="d-block text-dark small" id="bid-target-job-title">None Selected (Click a job on the
+                      left)</strong>
+                    <div class="small text-muted mono mt-1">
+                      Client Budget: <span class="text-primary fw-bold" id="bid-target-job-budget">₹0.00</span>
+                    </div>
+                  </div>
+
+                  <form id="freelancer-bid-slip-form">
+                    <div class="row g-2 mb-3">
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label small fw-bold" for="bid-slip-amount">Your Bid (₹ INR)</label>
+                        <div class="input-group input-group-sm">
+                          <span class="input-group-text mono">₹</span>
+                          <input type="number" class="form-control mono" id="bid-slip-amount" placeholder="40000"
+                            min="10" step="10" required>
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-sm-6">
+                        <label class="form-label small fw-bold" for="bid-slip-days">Delivery (Days)</label>
+                        <input type="number" class="form-control form-control-sm" id="bid-slip-days" placeholder="18"
+                          min="1" required>
+                      </div>
+                    </div>
+
+                    <!-- Dynamic 10% Fee Math Card -->
+                    <div class="fee-math-card">
+                      <div class="fee-math-row border-dashed">
+                        <span class="text-muted">Gross Bid Price</span>
+                        <strong class="mono" id="fee-line-gross">₹0.00</strong>
+                      </div>
+                      <div class="fee-math-row border-dashed">
+                        <span class="text-muted">Platform Escrow Fee <small
+                            class="badge bg-light text-dark border">10%</small></span>
+                        <span class="val-deduction-text" id="fee-line-deduction">-₹0.00</span>
+                      </div>
+                      <div class="fee-math-row take-home-row">
+                        <span>Net Take-Home Pay</span>
+                        <span class="val-takehome-text" id="fee-line-net">₹0.00</span>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold" for="bid-slip-pitch">Technical Methodology &amp; Proposal
+                        Pitch</label>
+                      <textarea class="form-control small" id="bid-slip-pitch" rows="4"
+                        placeholder="Highlight relevant case studies, deliverables, and how your architectural approach satisfies the scope..."
+                        required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-royal w-100 py-2">
+                      <i class="ti ti-send"></i> Submit Proposal to Escrow
+                    </button>
+                  </form>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== 3. AUTHORITY ARBITRATOR CONSOLE ========== -->
+          <div class="authority-only-block">
+            <div class="bento-card text-center py-5 mb-4">
+              <div class="mb-3">
+                <i class="ti ti-gavel" style="font-size: 3rem; color: var(--primary-blue);"></i>
+              </div>
+              <h2 class="h4 mb-2">Arbitrator Oversight &amp; Tribunal Console</h2>
+              <p class="text-muted mx-auto small mb-4" style="max-width: 600px;">
+                As an authorized tribunal officer, you can monitor ongoing tenders, inspect escrow safeholds, and execute binding dispute arbitrations across the network.
+              </p>
+              <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-royal-outline" type="button" onclick="window.showWorkspacePanel('escrow-panel')">
+                  <i class="ti ti-lock"></i> Check Milestone Escrows
+                </button>
+                <button class="btn btn-royal" type="button" onclick="window.showWorkspacePanel('dispute-panel')">
+                  <i class="ti ti-scale"></i> Resolve Dispute Cases
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- =====================================================================
+             PANEL 2: MILESTONE ESCROW TAB (MANAGED BY ESCROWMODULE)
+             ===================================================================== -->
+        <section id="escrow-panel" class="d-none">
+          <!-- Injected dynamically via EscrowModule.render() -->
+        </section>
+
+
+        <!-- =====================================================================
+             PANEL 3: DISPUTE BOARD TAB (MANAGED BY DISPUTEMODULE)
+             ===================================================================== -->
+        <section id="dispute-panel" class="d-none">
+          <div class="module-intro mb-4">
+            <p class="overline text-muted small mb-1"><i class="ti ti-scale"></i> Independent tribunal layer</p>
+            <h2 class="text-primary fw-bold h4 mb-1">Dispute Resolution Board</h2>
+            <p class="text-secondary small mb-0">Three-party tribunal review: evidentiary freeze, arguments timeline, and binding arbitrator settlement.</p>
+          </div>
+
+          <div class="row g-4">
+            <!-- Left: Active Dispute Cases List -->
+            <div class="col-12 col-xl-5">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h3 class="h6 mb-0 fw-bold">Active Tribunal Case Files</h3>
+                <span class="badge bg-light text-muted border small mono">Tribunal Ledger</span>
+              </div>
+              <div id="dispute-cases-container" class="d-flex flex-column gap-3">
+                <!-- Injected via DisputeModule -->
+              </div>
+            </div>
+
+            <!-- Right: Tribunal Case Inspector -->
+            <div class="col-12 col-xl-7">
+              <article class="bento-card sticky-top" style="top: 85px; z-index: 10;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <span class="text-uppercase tracking-wider text-muted fw-bold" style="font-size: 0.72rem;">Tribunal Inspector</span>
+                    <h3 class="h5 mb-0">Case Review &amp; Settlement</h3>
+                  </div>
+                  <div class="brand-icon" style="width: 32px; height: 32px; font-size: 1rem;"><i class="ti ti-gavel"></i></div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="dispute-details-empty" class="text-center py-5">
+                  <i class="ti ti-scale mb-3" style="font-size: 2.5rem; color: var(--border-soft);"></i>
+                  <p class="text-muted small">Select an active dispute case file to inspect arguments, evaluate testimonies, or execute binding settlements.</p>
+                </div>
+
+                <!-- Active Case Inspector -->
+                <div id="dispute-details-active" class="d-none">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge px-3 py-1.5" id="dispute-inspect-status" style="background: var(--accent-rose); color: white;">DISPUTED</span>
+                    <strong class="text-muted mono" id="dispute-inspect-id">#DIS-404</strong>
+                  </div>
+
+                  <h4 id="dispute-inspect-title" class="h6 mb-1">Cross-Platform Fintech Mobile App</h4>
+                  <p class="text-muted small mb-3" id="dispute-inspect-contract-ref">Reference: Contract #CON-7801 &bull; Milestone M-2</p>
+
+                  <div class="row g-2 mb-3">
+                    <div class="col-6">
+                      <div class="p-2 rounded text-center bg-light border">
+                        <small class="text-muted d-block" style="font-size: 0.75rem;">Contested Amount</small>
+                        <strong id="dispute-inspect-amount" class="mono text-danger">₹1,600</strong>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="p-2 rounded text-center bg-light border">
+                        <small class="text-muted d-block" style="font-size: 0.75rem;">Filing Party</small>
+                        <strong id="dispute-inspect-initiator" class="text-primary">Client</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <h5 class="small text-uppercase tracking-wider text-muted fw-bold mb-2">Evidence &amp; Argument Timeline</h5>
+                  <div class="arguments-timeline mb-3 p-3 rounded bg-light border" style="max-height: 240px; overflow-y: auto;">
+                    <!-- Injected via DisputeModule -->
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- =====================================================================
+             PANEL 4: AUDIT LEDGER TAB (ACCOUNT-SPECIFIC & INDIAN STANDARDS)
+             ===================================================================== -->
+        <section id="panel-audit" class="d-none">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <h1 class="h3 mb-0" id="audit-page-title">Account Compliance &amp; Transaction Ledger</h1>
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 mono small">
+                  <i class="ti ti-certificate"></i> 🇮🇳 Indian Standards (INR / IST)
+                </span>
+              </div>
+              <p class="text-muted small mb-0" id="audit-page-subtitle">
+                Persona-specific chronological log tracking tender postings, proposal bids, escrow deposits, disbursements, and tribunal settlements.
+              </p>
+            </div>
+          </div>
+
+          <!-- Account-Specific Bento Stat Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+              <div class="bento-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small fw-bold text-uppercase tracking-wider">Account Persona</span>
+                  <i class="ti ti-user-check text-primary fs-5"></i>
+                </div>
+                <div class="h5 mb-0 fw-bold" id="audit-stat-persona">Authenticated Workspace</div>
+                <small class="text-muted" id="audit-stat-email">user@company.com</small>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="bento-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small fw-bold text-uppercase tracking-wider">Financial Capital Tracked</span>
+                  <i class="ti ti-currency-rupee text-success fs-5"></i>
+                </div>
+                <div class="h5 mb-0 fw-bold mono text-success" id="audit-stat-volume">₹0</div>
+                <small class="text-muted">Total Rupee Escrows &amp; Payouts</small>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="bento-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small fw-bold text-uppercase tracking-wider">Compliance Framework</span>
+                  <i class="ti ti-shield-check text-primary fs-5"></i>
+                </div>
+                <div class="h5 mb-0 fw-bold mono" id="audit-stat-events">0 Events</div>
+                <small class="text-muted">RBI Escrow &amp; Arbitration Act Compliant</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Switcher Bar -->
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2" id="audit-filter-controls">
+              <button type="button" class="btn btn-sm btn-royal" id="audit-filter-my-btn">
+                <i class="ti ti-user"></i> My Account Records (<span id="audit-my-count">0</span>)
+              </button>
+              <button type="button" class="btn btn-sm btn-royal-outline" id="audit-filter-all-btn">
+                <i class="ti ti-world"></i> Full Network Ledger (<span id="audit-all-count">0</span>)
+              </button>
+            </div>
+            <span class="small text-muted mono">
+              <i class="ti ti-clock"></i> Timestamps recorded in Indian Standard Time (IST, UTC+05:30)
+            </span>
+          </div>
+
+          <div class="audit-table-wrap">
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th style="width: 17%;">TIMESTAMP (IST)</th>
+                    <th style="width: 17%;">ACTION TYPE</th>
+                    <th style="width: 20%;">ACTOR / PERSONA</th>
+                    <th>TRANSACTION PAYLOAD &amp; SETTLEMENT DETAILS</th>
+                    <th style="width: 16%;">STATE HASH (SHA-256)</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-ledger-tbody">
+                  <!-- Populated via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/escrow.js"></script>
+  <script src="js/dispute.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

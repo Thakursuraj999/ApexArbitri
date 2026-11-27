@@ -1,526 +1,204 @@
 # ApexArbitri
 
-## Secure Freelance Marketplace & Trustless Escrow Protocol
+## Next-Generation Freelance Marketplace & Trustless Escrow Protocol
 
-> **Mini Project–1**  
-> **GLA University — Lucknow/Mathura, Uttar Pradesh**  
+[![GitHub Repository](https://img.shields.io/badge/GitHub-ApexArbitri-1e40af?style=for-the-badge&logo=github)](https://github.com/Thakursuraj999/ApexArbitri)
+[![License: Academic](https://img.shields.io/badge/License-Academic%20Evaluation-047857?style=for-the-badge)](#)
+[![GLA University](https://img.shields.io/badge/Institution-GLA%20University-b45309?style=for-the-badge)](#)
+[![Standards: Indian INR/IST](https://img.shields.io/badge/Standards-INR%20₹%20|%20IST%20UTC%2B05:30-be123c?style=for-the-badge)](#)
+
+> **GLA University — Mini Project–1**  
+> **Course:** Bachelor of Technology / Computer Science & Engineering  
 > **Industry Alliance Partner:** IntegraMinds  
-> **Project Mentor:** Mr. Satyam Kumar Jha
-
-ApexArbitri is a high-fidelity client-side prototype for a transparent freelance marketplace. It combines competitive bidding, deterministic escrow state transitions, a three-party dispute workflow, and a client-side audit ledger simulation into one role-aware workspace.
-
-The project is intentionally implemented as a pure frontend prototype so that the team can demonstrate the complete product experience without requiring a backend, database, payment gateway, or external arbitration service during the academic presentation.
+> **Project Faculty Mentor:** Mr. Satyam Kumar Jha  
+> **Module Lead — Bidding & Marketplace:** SURAJ KUMAR THAKUR (Roll No: 2415001634)  
+> **Live Repository:** [https://github.com/Thakursuraj999/ApexArbitri](https://github.com/Thakursuraj999/ApexArbitri)
 
 ---
 
-## 1. Project Identity and Team Composition
+## 1. Executive Summary & Project Identity
 
-### Project objective
+**ApexArbitri** is an Upwork-inspired, enterprise-grade, client-side freelance marketplace and decentralized trust protocol prototype. The platform bridges the trust deficit inherent in remote digital contracting by decoupling marketplace discovery, milestone escrow custody, evidentiary dispute arbitration, and cryptographic auditability into modular, observable frontend architectures.
 
-Traditional freelance platforms frequently combine marketplace discovery, payment custody, contract enforcement, and dispute resolution inside one opaque intermediary. ApexArbitri separates these concerns into visible, testable interface modules:
+Built under strict **zero-backend and zero-external-database constraints**, ApexArbitri leverages client-side browser storage (`localStorage` and `sessionStorage`) along with a decoupled native browser `CustomEvent` communication bus (`contractAwarded`, `disputeInitiated`, `disputeResolved`, `auditLogged`) to deliver a production-grade single-page and multi-page routing experience.
 
-- **Marketplace:** clients publish requisitions and freelancers submit competitive bids.
-- **Escrow:** agreed funds move through visible milestone states.
-- **Dispute Board:** disputed work is reviewed through a structured three-party workflow.
-- **Audit Ledger:** significant actions are appended to a chronological activity record.
+### Key Value Propositions
+- **100% Pre-Funded Escrow Safehold:** Milestone funds are deposited securely before freelancers commence development execution.
+- **Real-Time Transparent 10% Fee Breakdown:** Dynamic client-side mathematical fee engine displaying Gross Bid, Platform Deduction (-10%), and Net Take-Home Pay in real time.
+- **Three-Party Dispute Tribunal Bench:** Decentralized arbitration flow featuring evidentiary freeze, argument timelines, counter-evidence submissions, and binding arbitrator verdicts (*Refund Client* vs. *Release to Freelancer*).
+- **Account-Specific Cryptographic Audit Ledger:** Indian Standards compliant (`₹ INR`, `IST UTC+05:30`) audit trail tracking tender postings, bids, escrow deposits, and settlements with SHA-256 state hashes.
 
-### Team
+---
 
-| Member | Roll / responsibility | Primary contribution |
+## 2. Team Structure & Module Allocations
+
+| Team Member | Roll / Role | Module & Responsibility |
 |---|---|---|
-| **SURAJ KUMAR THAKUR** | Module Lead — Bidding & Marketplace | Premium marketplace UI, job requisition view, form validation, live bid slip, 10% fee calculator, dynamic proposal cards |
-| **TRIMOHAN** | Module Lead — Shared State Engine | Shared state engine, client-side session routing, navigation coordination, and tab state management |
-| **SUJAL** | Module Lead — Milestone Escrow | Escrow tracker, milestone state transitions, funding indicators, and visual progress animations |
-| **UDDALAK** | Module Lead — Dispute Resolution | Dispute Board, evidence dialogues, arbitrator settlement controls, and verdict presentation |
-
-### Academic context
-
-This work is submitted as **Mini Project–1** at **GLA University, Lucknow/Mathura, Uttar Pradesh**, in collaboration with **IntegraMinds** and under the guidance of **Mr. Satyam Kumar Jha**.
+| **SURAJ KUMAR THAKUR** | **2415001634** (Module Lead) | **Bidding & Marketplace Architecture:** Requisition lifecycle, form validation, live proposal bid slip, dynamic 10% fee calculator, Upwork-style Mega Footer directory, and multi-page routing flow. |
+| **TRIMOHAN** | Module Contributor | **Shared State & Session Engine:** Client-side RBAC session guards, multi-persona authentication gateway, and state hydration. |
+| **SUJAL** | Module Contributor | **Milestone Escrow Vault:** Lifecycle state transitions (`pending_funding` &rarr; `in_escrow` &rarr; `under_review` &rarr; `released`), deposit triggers, and visual progress tracking. |
+| **UDDALAK** | Module Contributor | **Dispute Resolution Board:** Tribunal dossier management, argument timeline rendering, evidentiary freeze, and binding arbitrator settlements. |
 
 ---
 
-## 2. Problem Statement
+## 3. Architecture & Multi-Page Routing Model
 
-Freelance marketplaces solve discovery but often leave trust and settlement concerns unresolved:
-
-1. Platform fees can be difficult to understand before a freelancer submits a proposal.
-2. Payment release may be delayed because contract, milestone, and approval states are not visible.
-3. Disputes can be resolved by a centralized intermediary without a sufficiently transparent decision trail.
-4. Participants cannot always reconstruct who performed which action, when it occurred, or what state changed.
-5. Marketplace, escrow, and dispute data are often tightly coupled to one opaque workflow.
-
-The result is a trust deficit between clients, freelancers, and platform operators.
-
-## 3. ApexArbitri Solution
-
-ApexArbitri decouples marketplace interaction, contract funding, dispute handling, and audit visibility into coordinated frontend modules. The prototype models the platform as a **deterministic client-side state machine**:
+ApexArbitri replaces single-file monolithic setups with a clean physical multi-page routing pipeline:
 
 ```text
-Marketplace event
-      |
-      v
-Bid accepted / contract created
-      |
-      v
-Escrow funded -> milestone active -> submitted -> approved
-      |                                  |
-      |                                  v
-      +---------------------------> settlement
-      |
-      v
-Dispute raised -> evidence locked -> arbitrator verdict -> refund / release
+[ index.html ] ──────────────► [ login.html ] ──────────────► [ dashboard.html ]
+  Landing Page &                  Split-Screen Auth Gateway       Role-Based Workspaces:
+  Trust Bento Grid &              - Client Profile                ├── Tab 1: Marketplace
+  Upwork Mega Footer              - Freelancer Profile            ├── Tab 2: Escrow Vault
+                                  - Arbitrator (Authority)        ├── Tab 3: Dispute Board
+                                                                  └── Tab 4: Audit Ledger
 ```
 
-Each transition is intended to be explicit. A participant should be able to see the current state, the action that caused it, the responsible role, and the next permitted action.
-
-### Important prototype boundary
-
-The current repository is a browser-based prototype:
-
-- Demo authentication is client-side and is not suitable for production secrets.
-- Local storage is used as a presentation-time persistence layer.
-- No real funds are transferred.
-- No cryptographic immutability is created by browser storage alone.
-- The terms **trustless**, **immutable**, and **cryptographic ledger** describe the target protocol and simulation model; production deployment would require a backend, secure identity provider, signed events, and audited storage.
-
----
-
-## 4. Technology Stack
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| Document structure | HTML5 | Semantic layout, forms, accessibility labels, and role-oriented panels |
-| Visual system | CSS3 | Custom design tokens, glassmorphism, responsive grids, focus states, and animations |
-| Responsive utilities | Bootstrap 5 CDN | Grid utilities, spacing helpers, and responsive layout support |
-| Application logic | Vanilla JavaScript ES6+ | Form events, fee calculation, session routing, local persistence, and DOM updates |
-| Iconography | Tabler Icons Webfont | Consistent vector icons without image assets |
-| Typography | Outfit + JetBrains Mono | Modern UI typography and technical financial/status values |
-| Prototype persistence | `localStorage` / `sessionStorage` | Demo role persistence and audit-event simulation |
-| Presentation tooling | VS Code + Live Server | Local browser execution and classroom demonstration |
-
-### Repository structure
-
-```text
-ApexArbitri/
-├── index.html                 # Login gateway and marketplace workspace
-├── README.md                  # Technical documentation
-├── PROJECT-REPORT.md          # Academic project report
-├── Freelance_Marketplace_Dispute_Board_Synopsis.pdf
+### Physical File Map
+```
+d:/MINI PROJECT/ApexArbitri/
+├── index.html                   # Launching Home Page with Hero, Bento Grids, Upwork Directory Footer
+├── login.html                   # Split-pane Auth Gateway with 1-click Demo Account Chips
+├── dashboard.html               # Secured Workspace Panel housing all 4 decoupled tabs
 ├── css/
-│   ├── style.css              # Global design system and login screen
-│   ├── marketplace.css         # Marketplace, bidding, and proposal cards
-│   ├── escrow.css              # Escrow module extension point
-│   └── dispute.css             # Dispute module extension point
-└── js/
-    ├── app.js                 # Demo authentication and session routing
-    ├── marketplace.js          # Fee calculation and proposal insertion
-    ├── escrow.js               # Escrow module extension point
-    ├── dispute.js              # Dispute module extension point
-    └── audit.js               # Audit module extension point
+│   ├── style.css                # Strict Light Bento Design System & Global Tokens
+│   ├── escrow.css               # Milestone Escrow Vault & Lifecycle Badges
+│   ├── dispute.css              # Tribunal Inspector, Case Files & Evidence Timeline
+│   └── marketplace.css          # Bid Slips, Requisition Cards & Fee Math
+├── js/
+│   ├── app.js                   # Central Database Emulator, Auth Session, Event Bus & Ledger
+│   ├── escrow.js                # Milestone Escrow Module & State Machine
+│   ├── dispute.js               # Decentralized Arbitration Module & Verdict Execution
+│   ├── marketplace.js           # Requisition Feed, Filter Engine & Proposal Math
+│   └── audit.js                 # Cryptographic SHA-256 Block Generator & Hash Verification
+├── PROJECT-REPORT.md            # Comprehensive Academic Project Report
+└── README.md                    # Project Documentation & Verification Guide
 ```
 
 ---
 
-## 5. System Architecture Blueprint
+## 4. Design System & Bento Box UI Tokens
 
-### Decoupled event architecture
+ApexArbitri adheres strictly to a modern **Light Bento Box** visual identity, offering clean contrasts, subtle hover elevations, and responsive glassmorphic cards:
 
-The intended application architecture separates responsibilities into modules rather than allowing every page component to mutate every other component:
-
-```text
-┌───────────────────────────────┐
-│ Suraj: Marketplace Form        │
-│ name, bid, timeline, pitch     │
-└───────────────┬───────────────┘
-                │ submit proposal
-                v
-┌───────────────────────────────┐
-│ Marketplace Controller         │
-│ validate -> calculate fee      │
-│ create proposal -> emit event  │
-└───────────────┬───────────────┘
-                │ CustomEvent: bid:submitted
-                v
-┌───────────────────────────────┐
-│ Trimohan: Shared State Engine  │
-│ session, active role, tab      │
-│ contract and state coordination│
-└───────┬───────────────┬───────┘
-        │               │
-        │ contract      │ audit event
-        v               v
-┌───────────────┐   ┌────────────────────┐
-│ Sujal: Escrow │   │ Audit Ledger       │
-│ funded        │   │ append transition  │
-│ milestone     │   │ actor + timestamp  │
-│ released      │   │ event + payload    │
-└───────┬───────┘   └────────────────────┘
-        │ dispute trigger
-        v
-┌───────────────────────────────┐
-│ Uddalak: Dispute Board         │
-│ evidence -> freeze -> verdict  │
-└───────────────┬───────────────┘
-                │ settlement decision
-                v
-┌───────────────────────────────┐
-│ Escrow settlement              │
-│ release / refund / split       │
-└───────────────┬───────────────┘
-                │ append final event
-                v
-         Audit Ledger record
-```
-
-### Suggested event contract
-
-The module boundaries can communicate with browser `CustomEvent` objects:
-
-```js
-window.dispatchEvent(new CustomEvent("apex:bid-submitted", {
-  detail: {
-    bidId,
-    projectId,
-    freelancerId,
-    amount,
-    deliveryDays,
-    submittedAt
-  }
-}));
-```
-
-The shared state engine can listen for this event, update the active contract state, and dispatch the next event:
-
-```js
-window.addEventListener("apex:bid-submitted", (event) => {
-  // Transition: MARKETPLACE_BID_SUBMITTED
-  // Next: CONTRACT_PENDING_CLIENT_APPROVAL
-});
-```
-
-This event-driven approach reduces direct coupling between Suraj's form and the escrow/dispute modules.
-
----
-
-## 6. Module Specifications
-
-### 6.1 Bidding & Marketplace Module — Suraj
-
-#### Job requisition view
-
-The requisition view presents the information required before a freelancer submits an offer:
-
-- Project title: **Cross-Platform Fintech Mobile App**
-- Budget: **$4,200**
-- Experience level: **Intermediate**
-- Milestone count: **3**
-- Skills: Flutter, Node.js, Stripe API, and Biometric Authentication
-- Trust indicators: escrow guaranteed and dispute protected
-- Client profile, verification marker, and review score
-
-The interface uses custom glassmorphic cards, translucent borders, layered shadows, indigo focus states, and technical monospace treatment for money and status values.
-
-#### Bid form
-
-The form captures:
-
-1. Freelancer full name
-2. Bid amount in USD
-3. Delivery timeline in days
-4. Proposal pitch / cover letter
-
-Native browser validity checks prevent incomplete values from being submitted. The script then reads the form values, escapes user-entered text, creates a proposal card, and inserts it at the top of the proposal feed.
-
-#### Fee calculation
-
-The platform fee is currently modeled as 10%:
-
-```text
-fee = bidAmount × 0.10
-takeHome = bidAmount − fee
-```
-
-The calculation runs on the bid amount input event, so the freelancer sees the platform deduction and estimated take-home value before submitting the proposal.
-
-#### Dynamic bid slip
-
-`js/marketplace.js` uses `insertAdjacentHTML("afterbegin", proposalCard)` to place the newest proposal before existing cards. Each generated proposal includes:
-
-- Freelancer name
-- Randomized demo avatar from `pravatar.cc`
-- Bid amount
-- Delivery duration
-- Proposal pitch
-- Review status
-- Award contract action
-
-User-controlled name and pitch values are HTML-escaped before insertion to reduce markup injection risk in the prototype.
-
-#### Planned custom event
-
-The next integration step is to broadcast a structured event after insertion:
-
-```text
-apex:bid-submitted
-```
-
-Trimohan's shared state engine can consume this event and coordinate the contract, escrow, and audit modules.
-
-### 6.2 Shared State and Session Routing — Trimohan
-
-The shared state engine is responsible for:
-
-- Active user role
-- Current module tab
-- Active project and contract identifiers
-- Current escrow state
-- Current dispute state
-- Cross-module event routing
-
-The login prototype currently stores `apex_user_role` in browser storage and routes the user into the shared application shell.
-
-### 6.3 Milestone Escrow Tracker — Sujal
-
-The escrow tracker is designed to expose a milestone lifecycle:
-
-```text
-UNFUNDED
-  -> FUNDED
-  -> IN_PROGRESS
-  -> SUBMITTED
-  -> APPROVED
-  -> RELEASED
-```
-
-When a dispute is opened, the active milestone must transition to:
-
-```text
-DISPUTED / FROZEN
-```
-
-The visual tracker should show the current state, completed states, pending states, and the role authorized to perform the next transition.
-
-### 6.4 Dispute Resolution Board — Uddalak
-
-The dispute module is designed around a three-party review:
-
-- Client statement
-- Freelancer response
-- Arbitrator decision
-
-Evidence dialogues should preserve:
-
-- Evidence title
-- Submitting role
-- Timestamp
-- Description
-- Review status
-
-The arbitrator control can produce one of three settlement outcomes:
-
-1. Release funds to freelancer
-2. Refund funds to client
-3. Split settlement according to the verdict
-
-### 6.5 Audit Ledger
-
-Every important state transition should append a structured record:
-
-| Field | Example |
-|---|---|
-| Event | `USER_LOGGED_IN` |
-| Actor | `devin@apex.com` |
-| Role | `freelancer` |
-| Timestamp | ISO 8601 timestamp |
-| Entity | Contract, milestone, dispute, or session |
-| Previous state | `SUBMITTED` |
-| New state | `DISPUTED` |
-
-The current login prototype records authenticated login actions under `apex_audit_ledger` in local storage. In a production system, audit records would require append-only server storage, integrity signatures, access control, and independent verification.
-
----
-
-## 7. Demo Authentication
-
-The login gateway is a client-side demonstration mechanism for role routing. It is not a production authentication system.
-
-| Role | Demo User ID | Demo password | Workspace |
-|---|---|---|---|
-| Client | `client@veritas.com` | `admin123` | Client requisitions, bid review, escrow approval |
-| Freelancer | `devin@apex.com` | `dev123` | Marketplace bids, fee preview, proposal submission |
-
-Successful authentication:
-
-1. Validates the form.
-2. Matches the email and password against the demo credential map.
-3. Stores `apex_user_role` in `localStorage` when **Remember Session** is selected.
-4. Stores the role in `sessionStorage` for a browser-session-only login otherwise.
-5. Records `USER_LOGGED_IN` and the authenticated username in `apex_audit_ledger`.
-6. Reveals the application shell through `applyUserSession(role)`.
-
-Invalid authentication displays:
-
-```text
-Access Denied: Invalid Security Hash or Password Code.
-```
-
-with a red shake micro-animation.
-
----
-
-## 8. Presentation and Evaluation Timeline
-
-| Progress check | Academic / product deliverable | Evaluation outcome |
+| Token Name | Hex Code | Visual Meaning & Purpose |
 |---|---|---|
-| **Synopsis Submission — Completed in September** | Project synopsis, problem definition, proposed modules, and solution direction | Synopsis approval by **Mr. Satyam Kumar Jha** |
-| **First Progress Presentation — 20–26 September** | Basic workspace, initial layout grids, responsive structure, and glassmorphic CSS variables | Demonstration of visual foundation and team module boundaries |
-| **Second Progress Presentation — 26–31 October** | Session logins, dynamic bidding forms, live 10% fee calculation, validation, and DOM proposal appends | Demonstration of role-aware access and marketplace interaction |
-| **Third Progress Presentation — 23–28 November** | Escrow triggers, dispute room verdicts, frozen milestones, and local-storage audit ledger caching | Demonstration of end-to-end deterministic state transitions |
+| `--bg-light` | `#faf9f6` | Warm Alabaster Canvas Background |
+| `--card-white` | `#ffffff` | Crisp Pure White Bento Modular Cards |
+| `--border-soft` | `#e2e8f0` | Soft Slate Gray Container Dividers |
+| `--primary-blue` | `#1e40af` | Deep Royal Blue for Primary Actions & Badges |
+| `--primary-hover` | `#1d4ed8` | Interactive Hover State for CTAs |
+| `--accent-emerald` | `#047857` | Forest Mint for Net Pay, Escrow Deposits & Verified Badges |
+| `--accent-rose` | `#be123c` | Crimson Red for Fee Deductions & Active Disputes |
+| `--accent-amber` | `#b45309` | Amber Gold for Pending Review & Milestone States |
+| `--text-main` | `#0f172a` | High-Fidelity Charcoal for Headings & Titles |
+| `--text-slate` | `#475569` | Cool Gray for Subtitles & Explanatory Copy |
+
+### Typography Stack
+- **Headings & Body Copy:** `'Outfit', sans-serif`
+- **Financial Figures, Timestamps & Hashes:** `'JetBrains Mono', monospace`
 
 ---
 
-## 9. Installation and Running Instructions
+## 5. Indian Standards Compliance (INR / IST / RBI)
 
-### Prerequisites
+As an academic project developed in India, every financial, chronological, and statutory element is built to Indian standards:
+1. **Currency & Numbering Format:**
+   - Indian Rupee (`₹ INR`) throughout all inputs, budgets, proposals, and payouts.
+   - Formatted strictly with the Indian Numbering System (`en-IN` Lakhs/Crores grouping): `₹1,50,000`, `₹75,000`, `₹36,000`, `₹12,000`, `₹1,600`.
+2. **Timezone Standard:**
+   - All audit logs and timeline events are serialized in Indian Standard Time (`Asia/Kolkata`, `IST, UTC+05:30`): e.g. `27 Nov 2026, 10:45:12 PM IST`.
+3. **Regulatory Escrow & Arbitration Framework:**
+   - Simulates Reserve Bank of India (RBI) Escrow Account directions for milestone retention.
+   - Dispute resolution model structured in alignment with the Indian Arbitration and Conciliation Act framework.
 
-- Visual Studio Code
-- A modern browser such as Chrome, Edge, or Firefox
-- VS Code **Live Server** extension
-- Internet access for Bootstrap, Google Fonts, Tabler Icons, and demo avatars
+---
 
-### Run locally
+## 6. Role-Based Access Control (RBAC) & 4 Workspace Tabs
 
-1. Open Visual Studio Code.
-2. Select **File → Open Folder**.
-3. Open the `ApexArbitri` directory.
-4. Install the **Live Server** extension if it is not already installed.
-5. Open [index.html](./index.html).
-6. Right-click the file and select **Open with Live Server**.
-7. The browser will open the local application URL.
+The secured dashboard provides four fully decoupled modules that adapt dynamically to the logged-in user's role:
 
-Do not open the file only through `file://` when testing storage and browser behavior. Live Server provides a predictable local origin.
+### Tab 1: Requisitions Marketplace
+- **Client View:** Post new requisitions with budget in `₹`, delivery SLA, and skill tags; review incoming freelancer bids; award contracts with single-click confirmation.
+- **Freelancer View:** Filter open requisitions by category and budget; select jobs into the sticky bid slip; calculate 10% platform fee in real time; submit proposals.
+- **Authority / Arbitrator View:** Dedicated Tribunal Oversight Console with quick-jump controls to inspect escrows and arbitrate disputes.
 
-### Test the login gateway
+### Tab 2: Milestone Escrow (`js/escrow.js`)
+- Visual multi-stage milestone lifecycle:
+  `PENDING_FUNDING` &rarr; `IN_ESCROW` &rarr; `UNDER_REVIEW` &rarr; `RELEASED` (or `DISPUTED`).
+- **Client Actions:** Deposit funds into escrow vault; review deliverables; approve & release payments in `₹`; initiate disputes.
+- **Freelancer Actions:** Track locked funds in `₹`; submit work deliverables once milestones are funded.
+- **Authority Actions:** Comprehensive oversight of active safehold balances across all contracts.
 
-#### Client route
+### Tab 3: Dispute Board (`js/dispute.js`)
+- Evidentiary freeze prevents unauthorized capital release during contract disputes.
+- Three-party chronological argument timeline where clients and freelancers submit evidence statements.
+- **Arbitrator Verdict Console:** Authorized tribunal officers execute legally binding settlements:
+  - **Execute Verdict: Refund Client** (dispatches contested funds back to client safehold).
+  - **Execute Verdict: Release to Freelancer** (dispatches contested funds to freelancer bank account).
 
-```text
-Email / User ID: client@veritas.com
-Security Password: admin123
-```
+### Tab 4: Cryptographic Audit Ledger (`#panel-audit`)
+- **Account-Specific Filtering:**
+  - When logged in as **Client**, shows client-specific tenders, bids received, contracts awarded, and escrow deposits/releases.
+  - When logged in as **Freelancer**, shows bids submitted, 10% fee deductions, contracts won, deliverables submitted, and bank payouts received.
+  - When logged in as **Authority**, shows dispute docketing, evidentiary reviews, and binding verdicts executed.
+- **Interactive UI Features:**
+  - Real-time Bento stat cards tracking active account persona, total capital transacted (in `₹`), and compliance status.
+  - 1-click filter toggle between `[My Account Records]` and `[Full Network Ledger]`.
+  - SHA-256 state validation hashes on every row.
 
-#### Freelancer route
+---
 
-```text
-Email / User ID: devin@apex.com
-Security Password: dev123
-```
+## 7. Demo Credentials for Evaluation
 
-Test an invalid credential once to verify the red error alert and shake animation.
+The split-screen authentication gateway ([login.html](file:///d:/MINI%20PROJECT/ApexArbitri/login.html)) provides 1-click quick-fill demo account chips:
 
-### Test the marketplace
+| Persona | Email / User ID | Password | Role & Permissions |
+|---|---|---|---|
+| **Client** | `client@veritas.com` | `admin123` | Commission jobs, review bids, fund escrow, release pay, raise disputes |
+| **Freelancer** | `devin@apex.com` | `dev123` | Browse jobs, submit proposals with 10% fee math, submit deliverables |
+| **Arbitrator (Authority)** | `admin@apex.com` | `super123` | Tribunal oversight, review evidence timeline, execute binding verdicts |
 
-1. Sign in with the freelancer demo account.
-2. Enter a name, bid amount, delivery days, and cover letter.
-3. Observe the 10% escrow fee and take-home estimate update while typing.
-4. Submit the proposal.
-5. Confirm that a new proposal card appears at the top of the feed.
-6. Confirm that the form resets and the success notification appears.
-7. Inspect the proposal card for the generated avatar and submitted values.
+---
 
-### Demonstrate the future escrow workflow
+## 8. How to Run the Project Locally
 
-For the third presentation, the planned demonstration sequence is:
+No Node.js, npm, or database installation is required. Run directly in any modern browser via Python's built-in HTTP server:
 
-```text
-Award contract
-  -> create contract
-  -> fund milestone
-  -> mark milestone in progress
-  -> submit milestone
-  -> open dispute
-  -> freeze funds
-  -> submit evidence
-  -> issue arbitrator verdict
-  -> release, refund, or split
-```
+```powershell
+# 1. Clone repository
+git clone https://github.com/Thakursuraj999/ApexArbitri.git
+cd ApexArbitri
 
-The escrow, dispute, and audit files are intentionally separated so those modules can be implemented without rewriting the marketplace UI.
+# 2. Start local HTTP server
+python -m http.server 5500
 
-### Verify local audit records
-
-Open browser developer tools and run:
-
-```js
-localStorage.getItem("apex_user_role");
-localStorage.getItem("apex_audit_ledger");
-sessionStorage.getItem("apex_user_role");
-```
-
-After a successful remembered login, the ledger should contain an entry similar to:
-
-```json
-{
-  "action": "USER_LOGGED_IN",
-  "username": "devin@apex.com",
-  "timestamp": "2026-10-27T00:00:00.000Z"
-}
-```
-
-To reset the demo:
-
-```js
-localStorage.removeItem("apex_user_role");
-localStorage.removeItem("apex_audit_ledger");
-sessionStorage.removeItem("apex_user_role");
-location.reload();
+# 3. Open in browser
+# Visit: http://localhost:5500/
+# Or login directly: http://localhost:5500/login.html
 ```
 
 ---
 
-## 10. Verification Checklist
+## 9. Verification & Quality Checklist
 
-- [x] Complete HTML5 document structure
-- [x] Responsive Bootstrap utility integration
-- [x] Outfit and JetBrains Mono typography
-- [x] Tabler icon integration
-- [x] Glassmorphic dark dashboard
-- [x] Client and freelancer demo login credentials
-- [x] Invalid credential error animation
-- [x] Remembered session routing
-- [x] Client-side 10% fee calculator
-- [x] Dynamic proposal card insertion
-- [x] Randomized proposal avatars
-- [x] Initial `USER_LOGGED_IN` audit record
-- [ ] Production identity provider
-- [ ] Server-side escrow custody
-- [ ] Signed append-only audit storage
-- [ ] Backend dispute evidence storage
+- [x] Pure client-side architecture (HTML5, CSS3, Vanilla JS ES6+, Bootstrap 5 utilities, Tabler vector icons).
+- [x] Multi-page routing flow (`index.html` &rarr; `login.html` &rarr; `dashboard.html`).
+- [x] Strict Light Bento Box design tokens and hover animations.
+- [x] Full Indian Standards implementation (Indian Rupee `₹`, IST `UTC+05:30` timestamps).
+- [x] Complete Upwork-style Mega Footer directory on landing page.
+- [x] Account-specific Cryptographic Audit Ledger with 1-click filter toggle.
+- [x] Milestone Escrow and Dispute Board integrated and accessible across all roles.
+- [x] Clean browser event bus coupling (`contractAwarded`, `disputeInitiated`, `disputeResolved`, `auditLogged`).
+- [x] Zero external backend or database dependencies.
 
 ---
 
-## 11. Academic and Production Considerations
+## 10. Academic Attribution & License
 
-This project demonstrates system design, interface engineering, event-driven decomposition, and state-machine thinking. It should not be interpreted as a payment or identity system suitable for production without additional controls.
-
-For production hardening, the team would add:
-
-- Server-side password hashing and session management
-- Multi-factor authentication
-- Role-based authorization enforced by the server
-- Payment provider webhooks and escrow reconciliation
-- Signed event envelopes and tamper-evident audit storage
-- Server-side evidence retention and access control
-- Rate limiting, CSRF protection, and content security policy
-- Automated unit, integration, and accessibility testing
-
----
-
-## 12. Team Presentation Summary
-
-ApexArbitri demonstrates how a freelance platform can be decomposed into transparent, independently testable services at the interface level. Suraj's marketplace module establishes the commercial intent through bids and fee visibility. Trimohan coordinates shared state and routing. Sujal makes financial custody visible through milestone states. Uddalak introduces a structured dispute process. The Audit Ledger connects each stage into a traceable record.
-
-The central architectural principle is:
-
-> **Every meaningful action should produce an explicit state transition that can be observed, explained, and audited.**
-
+- **Institution:** GLA University, Lucknow/Mathura, Uttar Pradesh  
+- **Subject:** Mini Project–1  
+- **Faculty Mentor:** Mr. Satyam Kumar Jha  
+- **Lead Developer:** SURAJ KUMAR THAKUR (2415001634)  
+- **GitHub Repository:** [https://github.com/Thakursuraj999/ApexArbitri](https://github.com/Thakursuraj999/ApexArbitri)  
+- **License:** Educational & Academic Project Evaluation License (2026).

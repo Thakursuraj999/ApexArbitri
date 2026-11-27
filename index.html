@@ -3,173 +3,335 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ApexArbitri premium freelance marketplace and escrow workspace.">
-  <meta name="author" content="SURAJ KUMAR THAKUR">
-  <title>ApexArbitri | Marketplace &amp; Bidding</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="ApexArbitri — Next-Gen Freelance Marketplace & Escrow Protocol. GLA University Mini Project-1.">
+  <meta name="author" content="Suraj Kumar Thakur">
+  <title>ApexArbitri | Where Talent Meets Transparent Trust</title>
 
+  <!-- Google Typography Stack: Outfit (Sans) + JetBrains Mono (Code & Figures) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 Grid Utilities & Tabler Vector Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- Strict Light Bento Design System -->
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/marketplace.css">
 </head>
 
 <body>
-  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
-    <div class="login-orbit orbit-one"></div>
-    <div class="login-orbit orbit-two"></div>
-    <div class="login-layout">
-      <div class="login-brand-panel">
-        <a class="brand login-brand" href="#" aria-label="ApexArbitri home">
-          <span class="brand-mark"><i class="ti ti-triangle-inverted"></i></span>
-          <span>Apex<span>Arbitri</span></span>
+
+  <!-- =========================================================================
+       TOPBAR NAVIGATION
+       ========================================================================= -->
+  <header class="topbar-nav">
+    <div class="container-xl d-flex align-items-center justify-content-between gap-3">
+      <!-- Branding Logo Badge -->
+      <a class="brand-badge" href="index.html" aria-label="ApexArbitri Home">
+        <div class="brand-icon">
+          <i class="ti ti-triangle-inverted"></i>
+        </div>
+        <span>Apex<strong>Arbitri</strong></span>
+      </a>
+
+      <!-- Middle Navigation Categories -->
+      <nav class="d-none d-lg-flex align-items-center gap-1" aria-label="Main Navigation">
+        <a href="login.html?role=client" class="nav-link-item">
+          <i class="ti ti-users"></i> Find Talent
         </a>
-        <p class="overline"><i class="ti ti-shield-lock"></i> Secure workspace access</p>
-        <h1>Where trust becomes <em>transaction.</em></h1>
-        <p class="login-intro">A private operating environment for transparent freelance agreements, protected milestones, and accountable decisions.</p>
-        <div class="security-status"><span class="security-pulse"></span><span>Encrypted session gateway</span><strong>ACTIVE</strong></div>
+        <a href="login.html?role=freelancer" class="nav-link-item">
+          <i class="ti ti-briefcase"></i> Find Work
+        </a>
+        <a href="#trust-pillars" class="nav-link-item">
+          <i class="ti ti-shield-lock"></i> Escrow Protocol
+        </a>
+        <a href="#categories-grid" class="nav-link-item">
+          <i class="ti ti-category"></i> Sectors
+        </a>
+      </nav>
+
+      <!-- Right Action CTAs -->
+      <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <a href="login.html" class="btn btn-sm btn-link text-decoration-none text-muted fw-semibold">
+          Sign In
+        </a>
+        <a href="login.html?view=signup" class="btn btn-royal btn-sm">
+          <i class="ti ti-user-plus"></i> Join Workspace
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO BANNER SECTION
+       ========================================================================= -->
+  <section class="hero-wrapper">
+    <div class="container-xl">
+      <div class="row align-items-center mb-4">
+        <div class="col-12 col-lg-9 col-xl-8">
+
+          <h1 class="hero-heading">
+            Where talent meets <em>transparent trust.</em>
+          </h1>
+          <p class="hero-copy">
+            A high-precision freelance marketplace connecting elite software architects, designers, and verified
+            enterprises with deterministic milestone payouts and real-time transparent fee economics.
+          </p>
+          <div class="hero-actions-group">
+            <a href="login.html?role=client" class="btn btn-royal">
+              <i class="ti ti-briefcase-2"></i> Hire Verified Talent
+            </a>
+            <a href="login.html?role=freelancer" class="btn btn-royal-outline">
+              <i class="ti ti-arrow-down-right"></i> Find Escrow Contracts
+            </a>
+          </div>
+        </div>
       </div>
 
-      <div class="login-card">
-        <div class="login-card-heading">
-          <div class="keyhole-icon"><i class="ti ti-lock-access"></i></div>
-          <div><p class="overline">Identity verification</p><h2 id="login-title">Secure access keyhole</h2><p>Enter your authorized demo credentials to continue.</p></div>
-        </div>
-        <div class="login-error-alert" id="login-error-alert" role="alert" aria-live="assertive">
-          <i class="ti ti-alert-triangle"></i><span>Access Denied: Invalid Security Hash or Password Code.</span>
-        </div>
-        <form id="login-form" novalidate>
-          <div class="login-field">
-            <label for="login-user-id">Email / User ID</label>
-            <div class="login-input-shell"><i class="ti ti-at"></i><input id="login-user-id" name="userId" type="email" autocomplete="username" placeholder="name@company.com" required></div>
+      <!-- 3-Column Trust Metric Bento Grid -->
+      <div class="row g-3" id="trust-pillars">
+        <!-- Metric 1 -->
+        <div class="col-12 col-md-4">
+          <div class="trust-metric-card">
+            <div class="trust-metric-icon icon-emerald">
+              <i class="ti ti-shield-lock"></i>
+            </div>
+            <div>
+              <h2 class="h6 fw-bold mb-1">Guaranteed Escrow Safehold</h2>
+              <p class="small text-muted mb-0">
+                Client milestone funds are committed into a multi-milestone lock before any development commences.
+              </p>
+            </div>
           </div>
-          <div class="login-field">
-            <div class="login-label-row"><label for="login-password">Security Password</label><span><i class="ti ti-eye-off"></i> Protected</span></div>
-            <div class="login-input-shell"><i class="ti ti-key"></i><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password code" required></div>
-          </div>
-          <label class="remember-session"><input id="remember-session" type="checkbox"><span class="custom-check"><i class="ti ti-check"></i></span><span>Remember Session</span></label>
-          <button class="login-button" type="submit">Authenticate access <i class="ti ti-arrow-up-right"></i></button>
-        </form>
-        <div class="demo-access-card">
-          <div class="demo-access-heading"><i class="ti ti-key"></i><div><strong>Demo Access Keys</strong><span>Use either authorized profile</span></div></div>
-          <div class="demo-credential"><span><i class="ti ti-building-bank"></i> Client</span><code>client@veritas.com</code><b>admin123</b></div>
-          <div class="demo-credential"><span><i class="ti ti-code"></i> Freelancer</span><code>devin@apex.com</code><b>dev123</b></div>
         </div>
-        <p class="login-footnote"><i class="ti ti-info-circle"></i> Prototype credentials are provided for presentation access only.</p>
+
+        <!-- Metric 2 -->
+        <div class="col-12 col-md-4">
+          <div class="trust-metric-card">
+            <div class="trust-metric-icon icon-blue">
+              <i class="ti ti-calculator"></i>
+            </div>
+            <div>
+              <h2 class="h6 fw-bold mb-1">Real-Time Transparent Fees</h2>
+              <p class="small text-muted mb-0">
+                Automated 10% platform fee calculation with dynamic take-home wage breakdowns on every proposal slip.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="col-12 col-md-4">
+          <div class="trust-metric-card">
+            <div class="trust-metric-icon icon-amber">
+              <i class="ti ti-file-analytics"></i>
+            </div>
+            <div>
+              <h2 class="h6 fw-bold mb-1">Verifiable Audit Ledger</h2>
+              <p class="small text-muted mb-0">
+                Every tender, bid submission, and contract award is sequentially appended to a client-side immutable
+                stack trace.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="app-shell is-locked" id="app-shell">
-    <header class="topbar">
-      <div class="container-fluid app-container">
-        <a class="brand" href="#" aria-label="ApexArbitri dashboard">
-          <span class="brand-mark"><i class="ti ti-triangle-inverted"></i></span>
-          <span>Apex<span>Arbitri</span></span>
-        </a>
-        <div class="topbar-meta">
-          <span class="online-status"><i class="ti ti-activity"></i> Escrow network online</span>
-          <span class="profile-chip"><span class="profile-initials">SK</span> SURAJ KUMAR THAKUR</span>
+  <!-- =========================================================================
+       CATEGORY BROWSE BENTO GRID
+       ========================================================================= -->
+  <section class="py-5" id="categories-grid">
+    <div class="container-xl">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h2 class="h4 mb-1">Browse Industry Disciplines</h2>
+          <p class="text-muted small mb-0">Explore open tenders by verified enterprises across specialized tech sectors.
+          </p>
         </div>
       </div>
-    </header>
 
-    <main class="container-fluid app-container py-4 py-lg-5">
-      <section class="workspace-heading">
-        <div>
-          <p class="overline"><i class="ti ti-command"></i> Freelance operations / Workspace 01</p>
-          <h1>Marketplace <em>&amp; Bidding</em></h1>
-          <p class="heading-copy">Source exceptional talent, secure every milestone, and keep each agreement transparent.</p>
-        </div>
-        <div class="module-context">
-          <span>Assigned module</span>
-          <strong>Marketplace &amp; Bidding</strong>
-        </div>
-      </section>
+      <div class="category-bento-grid">
+        <!-- Category 1 -->
+        <a href="login.html?role=freelancer" class="category-tile">
+          <div class="category-tile-icon">
+            <i class="ti ti-code"></i>
+          </div>
+          <div class="category-tile-title">Dev &amp; IT</div>
+          <div class="category-tile-meta">
+            <span class="star"><i class="ti ti-star-filled"></i> 4.90</span>
+            <span>&bull; 1,420+ contracts</span>
+          </div>
+        </a>
 
-      <nav class="module-tabs" aria-label="ApexArbitri modules">
-        <button class="module-tab active" type="button"><i class="ti ti-briefcase"></i> Bidding Marketplace</button>
-        <button class="module-tab" type="button"><i class="ti ti-lock"></i> Milestone Escrow</button>
-        <button class="module-tab" type="button"><i class="ti ti-scale"></i> Dispute Board</button>
-        <button class="module-tab" type="button"><i class="ti ti-file-analytics"></i> Audit Ledger</button>
-      </nav>
+        <!-- Category 2 -->
+        <a href="login.html?role=freelancer" class="category-tile">
+          <div class="category-tile-icon">
+            <i class="ti ti-cpu"></i>
+          </div>
+          <div class="category-tile-title">AI Services</div>
+          <div class="category-tile-meta">
+            <span class="star"><i class="ti ti-star-filled"></i> 4.94</span>
+            <span>&bull; 380+ contracts</span>
+          </div>
+        </a>
 
-      <section class="marketplace-layout">
-        <div class="left-column">
-          <article class="job-feed-card glass-card">
-            <div class="card-topline">
-              <div class="trust-indicators">
-                <span class="trust-tag escrow-tag"><i class="ti ti-lock"></i> Escrow guaranteed</span>
-                <span class="trust-tag dispute-tag"><i class="ti ti-shield-check"></i> Dispute protected</span>
-              </div>
-              <span class="timestamp"><i class="ti ti-clock"></i> Posted 3 hours ago</span>
-            </div>
-            <div class="job-heading">
-              <div>
-                <span class="status-label"><span></span> Live requisition</span>
-                <h2>Cross-Platform Fintech Mobile App</h2>
-              </div>
-              <button class="ghost-icon" type="button" aria-label="Save project"><i class="ti ti-bookmark"></i></button>
-            </div>
-            <p class="job-description">Build a secure, high-performance mobile experience for modern payments across iOS and Android. The product should feel effortless while keeping every transaction protected.</p>
-            <div class="skill-list">
-              <span>Flutter</span><span>Node.js</span><span>Stripe API</span><span>Biometric Auth</span>
-            </div>
-            <div class="project-metrics">
-              <div><span>Fixed escrow budget</span><strong>$4,200</strong></div>
-              <div><span>Experience level</span><strong>Intermediate</strong></div>
-              <div><span>Project breakdown</span><strong>3 milestones</strong></div>
-            </div>
-            <div class="client-strip">
-              <div class="client-profile">
-                <img src="https://i.pravatar.cc/80?img=12" alt="Orion Finance client avatar">
-                <div><span>Posted by</span><strong>Orion Finance <i class="ti ti-circle-check"></i></strong></div>
-              </div>
-              <div class="client-rating"><strong>4.95</strong><span><i class="ti ti-star-filled"></i> (24 reviews)</span></div>
-            </div>
-          </article>
+        <!-- Category 3 -->
+        <a href="login.html?role=freelancer" class="category-tile">
+          <div class="category-tile-icon">
+            <i class="ti ti-palette"></i>
+          </div>
+          <div class="category-tile-title">Design &amp; Creative</div>
+          <div class="category-tile-meta">
+            <span class="star"><i class="ti ti-star-filled"></i> 4.88</span>
+            <span>&bull; 890+ contracts</span>
+          </div>
+        </a>
 
-          <article class="bid-panel glass-card">
-            <div class="panel-heading">
-              <div><p class="overline">Make your move</p><h2>Submit a competitive bid</h2></div>
-              <span class="step-index">01 <small>/ 01</small></span>
-            </div>
-            <p class="panel-copy">Present your best offer. Your proposal will be securely shared with the verified client for review.</p>
-            <form id="bid-form">
-              <div class="form-field">
-                <label for="freelancer-name">Your full name</label>
-                <div class="input-shell"><i class="ti ti-user"></i><input type="text" id="freelancer-name" placeholder="e.g. Suraj Kumar Thakur" required></div>
-              </div>
-              <div class="form-row">
-                <div class="form-field"><label for="bid-amount">Your bid <small>USD</small></label><div class="input-shell"><span class="input-prefix">$</span><input type="number" id="bid-amount" placeholder="4,000" min="1" required></div></div>
-                <div class="form-field"><label for="estimated-days">Delivery <small>days</small></label><div class="input-shell"><i class="ti ti-calendar-event"></i><input type="number" id="estimated-days" placeholder="30" min="1" required></div></div>
-              </div>
-              <div class="fee-preview">
-                <div><span>Platform escrow fee <small>10%</small></span><strong id="fee-deduction">-$0.00</strong></div>
-                <div><span>Estimated take-home pay</span><strong id="take-home-pay">$0.00</strong></div>
-              </div>
-              <div class="form-field"><label for="cover-letter">Proposal pitch / cover letter</label><textarea id="cover-letter" rows="4" placeholder="Highlight why your skills make you the best fit..." required></textarea></div>
-              <button class="primary-button" type="submit">Submit proposal <i class="ti ti-arrow-up-right"></i></button>
-            </form>
-          </article>
+        <!-- Category 4 -->
+        <a href="login.html?role=freelancer" class="category-tile">
+          <div class="category-tile-icon">
+            <i class="ti ti-lock-shield"></i>
+          </div>
+          <div class="category-tile-title">Cybersecurity</div>
+          <div class="category-tile-meta">
+            <span class="star"><i class="ti ti-star-filled"></i> 4.96</span>
+            <span>&bull; 580+ contracts</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="landing-mega-footer">
+    <div class="container-xl">
+      <!-- 4 Column Directory -->
+      <div class="row g-4">
+        <!-- Col 1: For Clients -->
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-column-title">For Clients</h4>
+          <ul class="footer-links-list">
+            <li><a href="login.html?role=client">How to hire</a></li>
+            <li><a href="login.html?role=client">Talent Marketplace</a></li>
+            <li><a href="login.html?role=client">Project Catalog</a></li>
+            <li><a href="login.html?role=client">Hire an agency</a></li>
+            <li><a href="login.html?role=client">Enterprise</a></li>
+            <li><a href="login.html?role=client">Business Plus</a></li>
+            <li><a href="login.html?role=client">Any Hire</a></li>
+            <li><a href="login.html?role=client">Contract-to-hire</a></li>
+            <li><a href="login.html?role=client">Direct Contracts</a></li>
+            <li><a href="login.html?role=client">Hire worldwide</a></li>
+            <li><a href="login.html?role=client">Hire in the USA</a></li>
+          </ul>
         </div>
 
-        <div class="bids-column">
-          <div class="section-heading"><div><p class="overline">Live activity</p><h2>Submitted proposals <span id="proposal-total">(3)</span></h2></div><button class="sort-control" type="button"><i class="ti ti-arrows-sort"></i> Recommended</button></div>
-          <div class="bids-container" id="bids-container">
-            <article class="proposal-card featured-proposal"><div class="proposal-header"><span class="match-label"><i class="ti ti-sparkles"></i> Top match</span><time>12 min ago</time></div><div class="proposal-person"><img src="https://i.pravatar.cc/80?img=68" alt="Arjun Mehta avatar"><div><h3>Arjun Mehta</h3><span>Senior Product Engineer <b>·</b> 4.9 <i class="ti ti-star-filled"></i></span></div></div><p>I specialize in secure fintech products and can bring your vision to production with a clean, scalable architecture.</p><div class="proposal-metrics"><div><span>Bid amount</span><strong>$3,850</strong></div><div><span>Delivery</span><strong>28 days</strong></div><div><span>Completed</span><strong>42 projects</strong></div></div><button class="award-button" type="button">Award contract <i class="ti ti-arrow-up-right"></i></button></article>
-            <article class="proposal-card"><div class="proposal-header"><span class="verified-label"><i class="ti ti-circle-check"></i> Verified proposal</span><time>1 hr ago</time></div><div class="proposal-person"><img src="https://i.pravatar.cc/80?img=47" alt="Sarah Kim avatar"><div><h3>Sarah Kim</h3><span>Full-Stack Developer <b>·</b> 4.8 <i class="ti ti-star-filled"></i></span></div></div><p>A thoughtful, user-first approach to your cross-platform app, with transparent weekly milestones and demos.</p><div class="proposal-metrics"><div><span>Bid amount</span><strong>$4,100</strong></div><div><span>Delivery</span><strong>35 days</strong></div><div><span>Completed</span><strong>31 projects</strong></div></div><button class="award-button" type="button">Award contract <i class="ti ti-arrow-up-right"></i></button></article>
-            <article class="proposal-card"><div class="proposal-header"><span class="verified-label"><i class="ti ti-circle-check"></i> Verified proposal</span><time>3 hrs ago</time></div><div class="proposal-person"><img src="https://i.pravatar.cc/80?img=11" alt="Jordan Mills avatar"><div><h3>Jordan Mills</h3><span>Mobile App Specialist <b>·</b> 4.7 <i class="ti ti-star-filled"></i></span></div></div><p>I’ll build a polished MVP that keeps security at the core while making every payment interaction feel effortless.</p><div class="proposal-metrics"><div><span>Bid amount</span><strong>$3,600</strong></div><div><span>Delivery</span><strong>32 days</strong></div><div><span>Completed</span><strong>26 projects</strong></div></div><button class="award-button" type="button">Award contract <i class="ti ti-arrow-up-right"></i></button></article>
+        <!-- Col 2: For Talent -->
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-column-title">For Talent</h4>
+          <ul class="footer-links-list">
+            <li><a href="login.html?role=freelancer">How to find work</a></li>
+            <li><a href="login.html?role=freelancer">Direct Contracts</a></li>
+            <li><a href="login.html?role=freelancer">Find freelance jobs worldwide</a></li>
+            <li><a href="login.html?role=freelancer">Find freelance jobs in the USA</a></li>
+            <li><a href="login.html?role=freelancer">Win work with ads</a></li>
+            <li><a href="login.html?role=freelancer">Exclusive resources with Freelancer Plus</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Resources -->
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-column-title">Resources</h4>
+          <ul class="footer-links-list">
+            <li><a href="#trust-pillars">Help &amp; support</a></li>
+            <li><a href="#categories-grid">Success stories</a></li>
+            <li><a href="#trust-pillars">reviews</a></li>
+            <li><a href="#trust-pillars">Resources</a></li>
+            <li><a href="#trust-pillars">Blog</a></li>
+            <li><a href="#trust-pillars">Affiliate program</a></li>
+            <li><a href="#trust-pillars">Refer a client</a></li>
+            <li><a href="#trust-pillars">Free Business Tools</a></li>
+            <li><a href="#trust-pillars">Release notes</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Company -->
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-column-title">Company</h4>
+          <ul class="footer-links-list">
+            <li><a href="#trust-pillars">About us</a></li>
+            <li><a href="#trust-pillars">Leadership</a></li>
+            <li><a href="#trust-pillars">Investor relations</a></li>
+            <li><a href="#trust-pillars">Careers</a></li>
+            <li><a href="#trust-pillars">Our impact</a></li>
+            <li><a href="#trust-pillars">Press</a></li>
+            <li><a href="#trust-pillars">Contact us</a></li>
+            <li><a href="#trust-pillars">Trust, safety &amp; security</a></li>
+            <li><a href="#trust-pillars">Modern slavery statement</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Social & App Download Row -->
+      <div class="footer-social-row d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="small fw-semibold text-muted">Follow us</span>
+          <div class="social-icons-group">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon-btn"
+              aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-btn"
+              aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="X / Twitter"><i
+                class="ti ti-brand-x"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="YouTube"><i
+                class="ti ti-brand-youtube"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn"
+              aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+            <a href="https://reddit.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Reddit"><i
+                class="ti ti-brand-reddit"></i></a>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
-  <div class="toast-message" id="success-alert" role="status" aria-live="polite"><i class="ti ti-circle-check"></i> Proposal submitted successfully</div>
-  <script src="js/marketplace.js"></script>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="small fw-semibold text-muted">Mobile app</span>
+          <div class="mobile-app-group">
+            <a href="#" class="social-icon-btn" aria-label="Apple iOS App"><i class="ti ti-brand-apple"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Android Google Play App"><i
+                class="ti ti-brand-android"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal & Copyright Row -->
+      <div
+        class="footer-bottom-legal d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 pt-3">
+        <div>
+          &copy; 2015 - 2026 &reg; Global LLC &bull; ApexArbitri Architecture
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">CA Notice at Collection</a>
+          <a href="#" class="d-inline-flex align-items-center gap-1">
+            Your Privacy Choices
+            <span class="privacy-choice-icon"><i class="ti ti-check" style="font-size: 0.6rem;"></i><i class="ti ti-x"
+                style="font-size: 0.6rem;"></i></span>
+          </a>
+          <a href="#">Accessibility</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript Bundles -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/app.js"></script>
 </body>
 
