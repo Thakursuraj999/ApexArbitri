@@ -123,6 +123,8 @@ a:hover {
 
 .bento-card-interactive {
   cursor: pointer;
+  border: none;
+  background: none;
 }
 
 .bento-card-interactive:hover,
@@ -317,6 +319,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   font-size: 1.35rem;
+  letter-spacing: -0.02em;
 }
 
 .icon-emerald {
@@ -742,6 +745,7 @@ body:not(.role-authority) .role-authority-only {
   align-items: center;
   gap: 0.35rem;
   white-space: nowrap;
+  overflow: hidden;
 }
 
 .skill-tag-chip {
@@ -852,6 +856,8 @@ body:not(.role-authority) .role-authority-only {
   }
   .split-auth-wrapper {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
   .auth-showcase-pane {
     padding: 3rem 1.5rem;

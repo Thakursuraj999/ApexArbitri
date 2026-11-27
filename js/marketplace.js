@@ -45,6 +45,12 @@ const MarketplaceModule = (() => {
   // Currently selected job for the Freelancer proposal form
   let selectedJobId = "JOB-101";
 
+  // Currently selected job for the Freelancer proposal form
+  let selectedJobId = "JOB-101";
+
+  /**
+   * Secure HTML string escaper preventing XSS in dynamically injected cards
+   */
   function escapeHtml(value) {
     const node = document.createElement("div");
     node.textContent = String(value ?? "");
