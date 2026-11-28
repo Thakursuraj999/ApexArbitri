@@ -12,6 +12,7 @@
 > **Industry Alliance Partner:** IntegraMinds  
 > **Project Faculty Mentor:** Mr. Satyam Kumar Jha   
 > **Live Repository:** [https://github.com/Thakursuraj999/ApexArbitri](https://github.com/Thakursuraj999/ApexArbitri)
+> **Live link:** (https://apexarbitri.vercel.app/)
 
 ---
 
