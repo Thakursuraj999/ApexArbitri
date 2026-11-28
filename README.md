@@ -195,7 +195,7 @@ python -m http.server 5500
 
 ## 10. Academic Attribution & License
 
-- **Institution:** GLA University, Lucknow/Mathura, Uttar Pradesh  
+- **Institution:** GLA University, Mathura, Uttar Pradesh  
 - **Subject:** Mini Project–1  
 - **Faculty Mentor:** Mr. Satyam Kumar Jha  
 - **Lead Developer:** SURAJ KUMAR THAKUR (2415001634)  
