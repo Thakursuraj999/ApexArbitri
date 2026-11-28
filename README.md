@@ -10,8 +10,7 @@
 > **GLA University — Mini Project–1**  
 > **Course:** Bachelor of Technology / Computer Science & Engineering  
 > **Industry Alliance Partner:** IntegraMinds  
-> **Project Faculty Mentor:** Mr. Satyam Kumar Jha  
-> **Module Lead — Bidding & Marketplace:** SURAJ KUMAR THAKUR (Roll No: 2415001634)  
+> **Project Faculty Mentor:** Mr. Satyam Kumar Jha   
 > **Live Repository:** [https://github.com/Thakursuraj999/ApexArbitri](https://github.com/Thakursuraj999/ApexArbitri)
 
 ---
