@@ -2,13 +2,11 @@
 
 ### Comprehensive Academic Project Report — Mini Project–1
 
-**Institution:** GLA University, Lucknow/Mathura, Uttar Pradesh  
+**Institution:** GLA University, Mathura, Uttar Pradesh  
 **Department:** Computer Science & Engineering  
 **Academic Year:** 2026  
 **Industry Alliance Partner:** IntegraMinds  
-**Project Faculty Mentor:** Mr. Satyam Kumar Jha  
-**Module Lead — Bidding & Marketplace:** SURAJ KUMAR THAKUR  
-**University Roll Number:** 2415001634  
+**Project Faculty Mentor:** Mr. Satyam Kumar Jha   
 **Project Repository:** [https://github.com/Thakursuraj999/ApexArbitri](https://github.com/Thakursuraj999/ApexArbitri)  
 
 ---
