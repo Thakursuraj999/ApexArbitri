@@ -18,7 +18,7 @@
 
 ## 1. Executive Summary & Project Identity
 
-**ApexArbitri** is an Upwork-inspired, enterprise-grade, client-side freelance marketplace and decentralized trust protocol prototype. The platform bridges the trust deficit inherent in remote digital contracting by decoupling marketplace discovery, milestone escrow custody, evidentiary dispute arbitration, and cryptographic auditability into modular, observable frontend architectures.
+**ApexArbitri** is an, enterprise-grade, client-side freelance marketplace and decentralized trust protocol prototype. The platform bridges the trust deficit inherent in remote digital contracting by decoupling marketplace discovery, milestone escrow custody, evidentiary dispute arbitration, and cryptographic auditability into modular, observable frontend architectures.
 
 Built under strict **zero-backend and zero-external-database constraints**, ApexArbitri leverages client-side browser storage (`localStorage` and `sessionStorage`) along with a decoupled native browser `CustomEvent` communication bus (`contractAwarded`, `disputeInitiated`, `disputeResolved`, `auditLogged`) to deliver a production-grade single-page and multi-page routing experience.
 
